@@ -71,7 +71,7 @@ Install the bundled skill so Claude recognises `maked:` front matter and knows h
 
 ```
 /plugin marketplace add luiscruz/maked
-/plugin install maked@maked
+/plugin install maked-markdown@maked
 ```
 
 ### Any other agent

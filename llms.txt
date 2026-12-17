@@ -28,4 +28,4 @@ Notes:
 
 - [README](https://github.com/luiscruz/maked/blob/main/README.md)
 - [PyPI](https://pypi.org/project/maked/)
-- [Claude Code skill](https://github.com/luiscruz/maked/blob/main/skills/maked/SKILL.md)
+- [Claude Code skill](https://github.com/luiscruz/maked/blob/main/plugin/skills/maked/SKILL.md)
