@@ -1,6 +1,6 @@
 ---
 name: maked
-description: Use when a Markdown file has a `maked:` key in its YAML front matter, when the user asks to "build", "run" or "render" a Markdown file that declares its own command, or when they want to attach a build/render command (e.g. pandoc, marp, mermaid) to a Markdown document. maked is a CLI (`pip install maked`) that runs the shell command stored in the file's front matter.
+description: Use when a Markdown file has a `maked:` key in its YAML front matter, when the user asks to "build", "run" or "render" a Markdown file that declares its own command, or when they want to attach a build/render command (e.g. pandoc, marp, mermaid) to a Markdown document. maked is a CLI (installed separately by the user) that runs the shell command stored in the file's front matter.
 ---
 
 # maked: Markdown files that carry their own command
@@ -34,7 +34,9 @@ cat report.md | maked      # reads the document from stdin
   not in the file's directory. Relative paths in the command resolve from where you run
   `maked`, so usually `cd` into the file's directory first.
 - maked prints `Command: <cmd>` before running it.
-- If `maked` is not installed: `pip install maked` (or `pipx install maked`). Python >= 3.13.
+- If `maked` is not installed (`command -v maked` finds nothing), do not install it yourself.
+  Tell the user it is missing and suggest `pipx install maked` (or `pip install maked`);
+  it needs Python >= 3.13. Continue once they have installed it.
 
 ## Safety
 
