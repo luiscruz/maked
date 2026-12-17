@@ -15,5 +15,6 @@
     "cli",
     "build"
   ],
-  "icon": ".claude-plugin/icon.png"
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://github.com/luiscruz/maked/blob/main/PRIVACY.md"
 }
