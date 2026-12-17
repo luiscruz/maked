@@ -2,6 +2,7 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/maked)](https://pypi.org/project/maked/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![AI coding CO2e: 3.37–117 g](https://img.shields.io/badge/AI%20coding%20CO2e-3.37%E2%80%93117%20g-4c8c4a)](https://github.com/GreenSeal-dev/pegada-code/blob/main/METHODOLOGY.md)
 
 `maked` is a CLI tool that executes shell commands embedded in the YAML front matter of Markdown files. Keep your commands co-located with your documents — no separate `Makefile` or shell script needed.
 
