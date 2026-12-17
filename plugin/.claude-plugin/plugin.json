@@ -2,7 +2,7 @@
   "name": "maked-markdown",
   "displayName": "maked: run Markdown files",
   "description": "Teaches Claude to recognise and run Markdown files that declare their own shell command in a `maked:` front matter key.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "author": {
     "name": "Luis Cruz"
   },

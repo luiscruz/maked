@@ -30,9 +30,9 @@ maked --dry-run report.md  # prints the command without running it
 cat report.md | maked      # reads the document from stdin
 ```
 
-- The command runs through the shell (`shell=True`) in the **current working directory**,
-  not in the file's directory. Relative paths in the command resolve from where you run
-  `maked`, so usually `cd` into the file's directory first.
+- The command runs through the shell (`shell=True`) in the **Markdown file's own directory**,
+  so relative paths in the front matter resolve from the file, wherever you run `maked`
+  from. With stdin there is no file, so it runs in the current directory.
 - maked prints `Command: <cmd>` before running it.
 - If the `maked` command is not available, do not try to set it up yourself. Tell the user
   it is missing, point them to the project page (github.com/luiscruz/maked), and continue

@@ -30,6 +30,8 @@ Then run:
 maked example.md
 ```
 
+The command runs in the Markdown file's own directory, so relative paths in the front matter work no matter where you run `maked` from.
+
 You can also pipe content via stdin:
 
 ```bash

@@ -1,3 +1,4 @@
+import os
 from unittest.mock import patch, MagicMock
 
 from click.testing import CliRunner
@@ -37,7 +38,7 @@ def test_executes_command():
     with patch("maked.main.subprocess.run", return_value=mock_result) as mock_run:
         result = runner.invoke(cli, input="---\nmaked: 'echo hello'\n---\n")
         assert result.exit_code == 0
-        mock_run.assert_called_once_with("echo hello", shell=True)
+        mock_run.assert_called_once_with("echo hello", shell=True, cwd=None)
 
 
 def test_propagates_command_exit_code():
@@ -66,3 +67,28 @@ def test_version():
     result = runner.invoke(cli, ["--version"])
     assert result.exit_code == 0
     assert "version" in result.output
+
+
+def test_runs_in_file_directory(tmp_path):
+    subfolder = tmp_path / "docs"
+    subfolder.mkdir()
+    doc = subfolder / "report.md"
+    doc.write_text("---\nmaked: 'echo hello'\n---\n")
+    mock_result = MagicMock(returncode=0)
+    with patch("maked.main.subprocess.run", return_value=mock_result) as mock_run:
+        with runner.isolated_filesystem():
+            result = runner.invoke(cli, [str(doc)])
+        assert result.exit_code == 0
+        mock_run.assert_called_once_with("echo hello", shell=True, cwd=str(subfolder))
+
+
+def test_relative_path_resolves_from_file_directory(tmp_path):
+    subfolder = tmp_path / "docs"
+    subfolder.mkdir()
+    (subfolder / "sibling.txt").write_text("hi\n")
+    doc = subfolder / "report.md"
+    doc.write_text("---\nmaked: 'test -f sibling.txt'\n---\n")
+    with runner.isolated_filesystem():
+        assert not os.path.exists("sibling.txt")
+        result = runner.invoke(cli, [os.path.relpath(doc)])
+    assert result.exit_code == 0
