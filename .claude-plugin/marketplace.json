@@ -1,0 +1,11 @@
+{
+  "name": "maked",
+  "owner": { "name": "Luis Cruz" },
+  "plugins": [
+    {
+      "name": "maked",
+      "source": "./",
+      "description": "Teaches Claude to recognise and run Markdown files that declare their own shell command in a `maked:` front matter key."
+    }
+  ]
+}

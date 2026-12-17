@@ -62,6 +62,28 @@ Or with Poetry:
 poetry add maked
 ```
 
+## Using maked with AI coding agents
+
+### Claude Code plugin
+
+Install the bundled skill so Claude recognises `maked:` front matter and knows how to run it:
+
+```
+/plugin marketplace add luiscruz/maked
+/plugin install maked@maked
+```
+
+### Any other agent
+
+Paste this into your `CLAUDE.md`, `AGENTS.md` or similar file:
+
+```markdown
+Markdown files with a `maked:` key in their YAML front matter declare their own build command.
+Run them with `maked <file>` (`pip install maked`); use `maked --dry-run <file>` to preview the command.
+```
+
+A plain-text summary for LLMs is available in [`llms.txt`](llms.txt).
+
 ## Contributing
 
 1. Fork the repository and clone it locally.

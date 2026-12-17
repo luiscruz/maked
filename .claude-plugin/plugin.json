@@ -1,0 +1,10 @@
+{
+  "name": "maked",
+  "description": "Teaches Claude to recognise and run Markdown files that declare their own shell command in a `maked:` front matter key.",
+  "version": "0.1.1",
+  "author": { "name": "Luis Cruz" },
+  "homepage": "https://github.com/luiscruz/maked",
+  "repository": "https://github.com/luiscruz/maked",
+  "license": "MIT",
+  "keywords": ["markdown", "front-matter", "cli", "build"]
+}
