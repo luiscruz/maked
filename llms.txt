@@ -1,0 +1,31 @@
+# maked
+
+> maked is a Python CLI that runs the shell command stored in the `maked` key of a Markdown file's YAML front matter, so a document carries its own build/render command. It needs no Makefile or separate script. Install it with `pip install maked`. It was formerly called "makedown".
+
+Example document:
+
+```markdown
+---
+maked: 'pandoc report.md -o report.pdf'
+---
+# Report
+```
+
+Usage:
+
+- `maked report.md`: run the command (exit code is the command's exit code)
+- `maked --dry-run report.md`: print the command without running it
+- `cat report.md | maked`: read the document from stdin
+
+Notes:
+
+- The command runs through the shell in the current working directory, not the file's directory.
+- The front matter must start on the first line and be delimited by `---` lines.
+- If a Markdown file has a `maked:` key, that is the intended way to build or render it.
+- Check the command with `--dry-run` before running files from untrusted sources.
+
+## Links
+
+- [README](https://github.com/luiscruz/maked/blob/main/README.md)
+- [PyPI](https://pypi.org/project/maked/)
+- [Claude Code skill](https://github.com/luiscruz/maked/blob/main/skills/maked/SKILL.md)
