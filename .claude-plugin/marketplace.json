@@ -1,6 +1,11 @@
 {
   "name": "maked",
-  "owner": { "name": "Luis Cruz" },
+  "owner": {
+    "name": "Luis Cruz"
+  },
+  "metadata": {
+    "description": "The maked plugin: run Markdown files that declare their own shell command in front matter."
+  },
   "plugins": [
     {
       "name": "maked",
