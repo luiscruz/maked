@@ -19,7 +19,7 @@ Usage:
 
 Notes:
 
-- The command runs through the shell in the current working directory, not the file's directory.
+- The command runs through the shell in the Markdown file's own directory (with stdin: the current directory), so relative paths resolve from the file.
 - The front matter must start on the first line and be delimited by `---` lines.
 - If a Markdown file has a `maked:` key, that is the intended way to build or render it.
 - Check the command with `--dry-run` before running files from untrusted sources.

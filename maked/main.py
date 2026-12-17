@@ -1,3 +1,4 @@
+import os
 import sys
 
 import yaml
@@ -13,7 +14,11 @@ def cli(filename, dry_run):
     if filename:
         with open(filename, 'r') as file:
             content = file.readlines()
+        # Run the command where the Markdown file lives, so relative paths
+        # in the front matter resolve from the file's own directory.
+        workdir = os.path.dirname(os.path.abspath(filename))
     else:
+        workdir = None
         # If no input_file is provided, read from stdin
         content = sys.stdin.readlines()
     
@@ -31,7 +36,7 @@ def cli(filename, dry_run):
                 command = metadata["maked"]
                 click.echo(f"Command: {command}")
                 if not dry_run:
-                    result = subprocess.run(command, shell=True)
+                    result = subprocess.run(command, shell=True, cwd=workdir)
                     sys.exit(result.returncode)
             else:
                 click.echo("No 'maked' field found in the YAML front matter.")
